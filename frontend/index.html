@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Data Analysis Dashboard</h1>
+            <p>Upload a CSV file to analyze your data</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept=".csv" hidden>
+                <div class="upload-content">
+                    <div class="upload-icon">📁</div>
+                    <p>Click to upload or drag and drop your CSV file</p>
+                    <small>Maximum file size: 16MB</small>
+                </div>
+            </div>
+            <button id="analyzeBtn" class="btn-primary" disabled>Analyze Data</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Analyzing your data...</p>
+        </div>
+
+        <div id="results" class="results hidden">
+            <div class="summary-section">
+                <h2>📋 Dataset Summary</h2>
+                <div id="summaryStats" class="stats-grid"></div>
+            </div>
+
+            <div class="statistics-section">
+                <h2>📈 Statistical Analysis</h2>
+                <div id="statisticsTable"></div>
+            </div>
+
+            <div class="correlations-section">
+                <h2>🔗 Correlations</h2>
+                <canvas id="correlationChart"></canvas>
+            </div>
+
+            <div class="preview-section">
+                <h2>👀 Data Preview</h2>
+                <div id="dataPreview"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
